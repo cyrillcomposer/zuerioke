@@ -4,7 +4,7 @@ import { getSingTarget, isStorageConfigured } from "../lib/singStore";
 export const getServerSideProps: GetServerSideProps = async () => {
   let destination = "https://zuerioke.ch/";
   if (!isStorageConfigured()) {
-    console.error("[sing] KV_REST_API_URL / KV_REST_API_TOKEN missing — falling back to homepage");
+    console.error("[sing] no Upstash credentials in this environment — falling back to homepage");
   } else {
     try {
       const current = await getSingTarget();

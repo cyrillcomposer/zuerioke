@@ -1,15 +1,44 @@
 import { Redis } from "@upstash/redis";
 
+type RedisCredentials = { url: string; token: string };
+
+/**
+ * Vercel's Upstash integration names the variables KV_REST_API_URL /
+ * KV_REST_API_TOKEN by default, but when a project already has an unprefixed
+ * connection it forces a custom prefix (e.g. UPSTASH_REST_API_URL). Accept the
+ * default names, the plain Upstash names, or any <PREFIX>_REST_API_URL pair.
+ */
+function findCredentials(): RedisCredentials | null {
+  const env = process.env;
+  if (env.KV_REST_API_URL && env.KV_REST_API_TOKEN) {
+    return { url: env.KV_REST_API_URL, token: env.KV_REST_API_TOKEN };
+  }
+  if (env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
+    return { url: env.UPSTASH_REDIS_REST_URL, token: env.UPSTASH_REDIS_REST_TOKEN };
+  }
+  const suffix = "_REST_API_URL";
+  for (const key of Object.keys(env).sort()) {
+    if (!key.endsWith(suffix)) continue;
+    const prefix = key.slice(0, -suffix.length);
+    const url = env[key];
+    const token = env[`${prefix}_REST_API_TOKEN`];
+    if (url && token) return { url, token };
+  }
+  return null;
+}
+
+const credentials = findCredentials();
+
 const redis = new Redis({
-  url: process.env.KV_REST_API_URL!,
-  token: process.env.KV_REST_API_TOKEN!,
+  url: credentials?.url ?? "",
+  token: credentials?.token ?? "",
 });
 
 export type SingTarget = { url: string; updatedAt: string };
 
-/** False when the Upstash env vars aren't present in this Vercel environment. */
+/** False when no Upstash credentials are present in this environment. */
 export function isStorageConfigured(): boolean {
-  return Boolean(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+  return credentials !== null;
 }
 
 /** Error text safe to show an authenticated admin: never echoes the token. */
@@ -28,7 +57,7 @@ export function describeStorageError(err: unknown): string {
     current = (current as { cause?: unknown }).cause;
   }
   const raw = parts.join(" ← ");
-  const token = process.env.KV_REST_API_TOKEN;
+  const token = credentials?.token;
   const safe = token ? raw.split(token).join("[redacted]") : raw;
   return safe.slice(0, 300);
 }

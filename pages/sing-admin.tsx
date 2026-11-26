@@ -10,7 +10,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   must_be_https: "Der Link muss mit https:// beginnen.",
   storage_unavailable: "Speicher nicht erreichbar – die Upstash-Datenbank antwortet nicht.",
   storage_not_configured:
-    "Speicher nicht eingerichtet – KV_REST_API_URL und KV_REST_API_TOKEN fehlen (lokal in .env.local, live in den Vercel-Umgebungsvariablen).",
+    "Speicher nicht eingerichtet – die Upstash-Zugangsdaten (…_REST_API_URL / …_REST_API_TOKEN) fehlen, lokal in .env.local bzw. live in den Vercel-Umgebungsvariablen.",
   method_not_allowed: "Unerwarteter Fehler.",
 };
 

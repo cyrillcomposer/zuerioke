@@ -17,7 +17,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // Only reachable with the correct admin password, so it's fine to tell the
   // caller exactly what's wrong with storage.
   if (!isStorageConfigured()) {
-    console.error("[sing-admin] KV_REST_API_URL / KV_REST_API_TOKEN missing in this environment");
+    console.error("[sing-admin] no Upstash credentials (*_REST_API_URL / *_REST_API_TOKEN) in this environment");
     return res.status(500).json({ error: "storage_not_configured" });
   }
 
