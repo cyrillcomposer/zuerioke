@@ -8,7 +8,9 @@ const ERROR_MESSAGES: Record<string, string> = {
   invalid_password: "Falsches Passwort.",
   invalid_url: "Das ist keine gültige URL.",
   must_be_https: "Der Link muss mit https:// beginnen.",
-  storage_unavailable: "Speicher nicht erreichbar – bitte kurz nochmals versuchen.",
+  storage_unavailable: "Speicher nicht erreichbar – die Upstash-Datenbank antwortet nicht.",
+  storage_not_configured:
+    "Speicher nicht eingerichtet – KV_REST_API_URL und KV_REST_API_TOKEN fehlen (lokal in .env.local, live in den Vercel-Umgebungsvariablen).",
   method_not_allowed: "Unerwarteter Fehler.",
 };
 
@@ -29,6 +31,7 @@ export default function SingAdmin() {
   const [current, setCurrent] = useState<SingTarget | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [errorDetail, setErrorDetail] = useState("");
 
   const urlLooksValid = (() => {
     try {
@@ -51,6 +54,7 @@ export default function SingAdmin() {
       if (!res.ok) {
         setStatus("error");
         setError(ERROR_MESSAGES[data.error] ?? "Unerwarteter Fehler.");
+        setErrorDetail(typeof data.detail === "string" ? data.detail : "");
         return;
       }
       setCurrent(data.current ?? null);
@@ -130,7 +134,12 @@ export default function SingAdmin() {
             </button>
           </form>
 
-          {status === "error" && <div className="msg error">{error}</div>}
+          {status === "error" && (
+            <div className="msg error">
+              {error}
+              {errorDetail && <div className="detail">{errorDetail}</div>}
+            </div>
+          )}
           {status === "success" && <div className="msg success">Gespeichert.</div>}
         </div>
       </div>
@@ -250,6 +259,13 @@ export default function SingAdmin() {
           font-size: 13px;
           border-radius: 8px;
           padding: 10px 12px;
+        }
+        .detail {
+          margin-top: 6px;
+          font-family: ui-monospace, Consolas, monospace;
+          font-size: 11px;
+          opacity: 0.8;
+          word-break: break-all;
         }
         .msg.error {
           background: rgba(220, 60, 60, 0.15);

@@ -1,5 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { getSingTarget, setSingTarget } from "../../lib/singStore";
+import {
+  describeStorageError,
+  getSingTarget,
+  isStorageConfigured,
+  setSingTarget,
+} from "../../lib/singStore";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
@@ -9,11 +14,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(401).json({ error: "invalid_password" });
   }
 
+  // Only reachable with the correct admin password, so it's fine to tell the
+  // caller exactly what's wrong with storage.
+  if (!isStorageConfigured()) {
+    console.error("[sing-admin] KV_REST_API_URL / KV_REST_API_TOKEN missing in this environment");
+    return res.status(500).json({ error: "storage_not_configured" });
+  }
+
   if (!url) {
     try {
       return res.status(200).json({ current: await getSingTarget() });
-    } catch {
-      return res.status(502).json({ error: "storage_unavailable" });
+    } catch (err) {
+      console.error("[sing-admin] Redis read failed:", err);
+      return res.status(502).json({ error: "storage_unavailable", detail: describeStorageError(err) });
     }
   }
 
@@ -30,7 +43,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     return res.status(200).json({ ok: true, current: await setSingTarget(trimmed) });
-  } catch {
-    return res.status(502).json({ error: "storage_unavailable" });
+  } catch (err) {
+    console.error("[sing-admin] Redis write failed:", err);
+    return res.status(502).json({ error: "storage_unavailable", detail: describeStorageError(err) });
   }
 }
