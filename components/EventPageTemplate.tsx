@@ -17,6 +17,8 @@ const BIRTHDAY_GALLERY = [
   '/gallery6.jpg',
 ];
 
+const CORPORATE_IMAGE = { src: '/gallery7.jpeg', width: 1490, height: 1056 };
+
 export default function EventPageTemplate({ eventType }: EventPageTemplateProps) {
   const t = useTranslations();
   const { language } = useLanguage();
@@ -127,6 +129,15 @@ export default function EventPageTemplate({ eventType }: EventPageTemplateProps)
             viewportClassName="rounded-2xl"
             sizes="(max-width: 1024px) 100vw, 896px"
           />
+        ) : eventType === 'corporate' ? (
+          <div className="max-w-4xl mx-auto mb-16">
+            <Carousel
+              images={[{ ...CORPORATE_IMAGE, alt: content.gallery?.alt[0] ?? content.hero.title }]}
+              viewportClassName="rounded-2xl"
+              sizes="(max-width: 1024px) 100vw, 896px"
+            />
+            <p className="mt-3 text-center text-xs text-gray-500">{t.carousel.aiNote}</p>
+          </div>
         ) : (
           <div className="max-w-4xl mx-auto mb-16">
             <div className="aspect-video rounded-2xl border-2 border-[#D4AF37]/30 flex items-center justify-center bg-gradient-to-br from-black/50 to-[#D4AF37]/10">

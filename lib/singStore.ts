@@ -72,3 +72,14 @@ export async function setSingTarget(url: string): Promise<SingTarget> {
   await redis.hset("sing", { url, updatedAt });
   return { url, updatedAt };
 }
+
+/**
+ * Upstash's free plan archives (and later deletes) a database that sees no
+ * traffic for a while. A daily write from the Vercel cron in vercel.json keeps
+ * it counted as active between events.
+ */
+export async function touchStorage(): Promise<string> {
+  const at = new Date().toISOString();
+  await redis.set("keepalive", at);
+  return at;
+}
