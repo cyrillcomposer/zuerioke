@@ -111,6 +111,8 @@ export interface Translations {
     label: string;
     slide: string;
     showImage: string;
+    /** Small caption under photos whose faces were altered for privacy. */
+    aiNote: string;
   };
 
   // Cross-link from the corporate page to the Christmas landing page
@@ -530,6 +532,7 @@ export const translations: Record<Language, Translations> = {
       label: 'Bildergalerie',
       slide: 'Bild {n} von {total}',
       showImage: 'Bild {n} anzeigen',
+      aiNote: 'Einige Gesichtszüge wurden zum Schutz der Privatsphäre mit KI angepasst.',
     },
 
     christmasCrossLink: {
@@ -956,6 +959,11 @@ export const translations: Record<Language, Translations> = {
           paragraph2: 'Ob Firmenweihnachtsfeier im Advent, Silvesterparty, Teamausflug, Produktlancierung oder Firmenjubiläum – unsere mobile Karaoke-Anlage sorgt für Unterhaltung, die Ihre Mitarbeitenden noch lange in Erinnerung behalten. Wir bringen alles mit, was Sie brauchen, und passen uns flexibel an Ihre Räumlichkeiten an – ob im Büro, in einem gemieteten Raum oder an einem externen Event-Ort. Das Ergebnis: Ein unvergesslicher Abend, gestärkte Beziehungen und jede Menge neue Insider-Jokes fürs Büro.',
         },
         imagePlaceholder: 'Bild folgt',
+        gallery: {
+          alt: [
+            'Firmenevent mit Zürioke-Karaoke – Mitarbeitende singen gemeinsam an der Bar',
+          ],
+        },
         benefits: {
           title: 'Vorteile für Ihr Unternehmen',
           items: [
@@ -1455,6 +1463,7 @@ export const translations: Record<Language, Translations> = {
       label: 'Image gallery',
       slide: 'Image {n} of {total}',
       showImage: 'Show image {n}',
+      aiNote: 'Some facial features have been AI-adjusted for privacy.',
     },
 
     christmasCrossLink: {
@@ -1881,6 +1890,11 @@ export const translations: Record<Language, Translations> = {
           paragraph2: 'Whether it\'s the company Christmas party, a New Year\'s Eve celebration, a team outing, product launch, or company anniversary – our mobile karaoke system provides entertainment your employees will remember for a long time. We bring everything you need and adapt flexibly to your space – whether in the office, rented venue, or external event location. The result: An unforgettable evening, strengthened relationships, and plenty of new inside jokes for the office.',
         },
         imagePlaceholder: 'Image coming soon',
+        gallery: {
+          alt: [
+            'Corporate event with Zürioke karaoke – colleagues singing together at the bar',
+          ],
+        },
         benefits: {
           title: 'Benefits for Your Company',
           items: [

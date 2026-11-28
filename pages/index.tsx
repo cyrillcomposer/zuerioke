@@ -10,6 +10,7 @@ const GALLERY_IMAGES: CarouselImage[] = [
   { src: '/gallery1.jpg', alt: 'Zürioke Karaoke Event 1' },
   { src: '/gallery2.jpeg', alt: 'Zürioke Karaoke Event 2' },
   { src: '/gallery3.jpeg', alt: 'Zürioke Karaoke Event 3' },
+  { src: '/gallery7.jpeg', alt: 'Zürioke Karaoke Event 4', width: 1490, height: 1056 },
 ];
 
 export default function Home() {
@@ -255,6 +256,9 @@ export default function Home() {
           className="max-w-2xl mx-auto"
           priorityFirst
         />
+        <p className="max-w-2xl mx-auto mt-3 text-center text-xs text-gray-500">
+          {t.carousel.aiNote}
+        </p>
       </motion.section>
 
       {/* FEATURES */}
