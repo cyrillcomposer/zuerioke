@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useTranslations } from '../translations';
 import Carousel from './Carousel';
 import PriceCards from './PriceCards';
+import { SHOW_CHRISTMAS } from '../data/season';
 
 const GALLERY = ['/gallery4.jpg', '/gallery5.jpg', '/gallery1.jpg'];
 
@@ -136,23 +137,25 @@ export default function ChristmasPage() {
         </motion.div>
 
         {/* Availability */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto mb-20"
-        >
-          <div className="rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#D4AF37]/10 to-transparent p-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">{c.availability.title}</h2>
-            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">{c.availability.text}</p>
-            <Link
-              href="/buchen"
-              className="inline-block px-8 py-3 rounded-full border border-[#D4AF37]/40 text-[#D4AF37] font-semibold hover:bg-[#D4AF37]/10 transition-colors"
-            >
-              {c.availability.linkText}
-            </Link>
-          </div>
-        </motion.div>
+        {SHOW_CHRISTMAS && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto mb-20"
+          >
+            <div className="rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#D4AF37]/10 to-transparent p-8 text-center">
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">{c.availability.title}</h2>
+              <p className="text-gray-300 mb-6 max-w-2xl mx-auto">{c.availability.text}</p>
+              <Link
+                href="/buchen"
+                className="inline-block px-8 py-3 rounded-full border border-[#D4AF37]/40 text-[#D4AF37] font-semibold hover:bg-[#D4AF37]/10 transition-colors"
+              >
+                {c.availability.linkText}
+              </Link>
+            </div>
+          </motion.div>
+        )}
 
         {/* FAQ */}
         <motion.div

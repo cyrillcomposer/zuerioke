@@ -5,6 +5,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "../translations";
 import Carousel, { type CarouselImage } from "../components/Carousel";
+import ClientLogos from "../components/ClientLogos";
 
 const GALLERY_IMAGES: CarouselImage[] = [
   { src: '/gallery1.jpg', alt: 'Zürioke Karaoke Event 1' },
@@ -241,6 +242,8 @@ export default function Home() {
           ))}
         </motion.div>
       </motion.section>
+
+      <ClientLogos />
 
       {/* Gallery Carousel */}
       <motion.section

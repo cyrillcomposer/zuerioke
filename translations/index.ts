@@ -28,6 +28,7 @@ export interface Translations {
     heroTitle1: string;
     heroTitle2: string;
     heroDescription: string;
+    clientsTitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
     stats: {
@@ -380,6 +381,7 @@ export const translations: Record<Language, Translations> = {
       promoStamp: '',
       heroTitle1: 'Mobile Karaoke',
       heroTitle2: 'Wir kommen zu dir!',
+      clientsTitle: 'Schon bei uns gebucht',
       heroDescription: 'Verwandeln Sie Ihren Event in eine unvergessliche Karaoke-Party. Wir bringen alles mit: Profi-Equipment, 100.000+ Songs und gute Stimmung - direkt zu Ihrer Location.',
       ctaPrimary: 'Jetzt Kontakt aufnehmen',
       ctaSecondary: 'Pakete ansehen',
@@ -1311,6 +1313,7 @@ export const translations: Record<Language, Translations> = {
       promoStamp: '',
       heroTitle1: 'Mobile Karaoke',
       heroTitle2: "We come to you!",
+      clientsTitle: 'Trusted by',
       heroDescription: 'Transform your event into an unforgettable karaoke party. We bring everything: professional equipment, 100,000+ songs and a great atmosphere - directly to your location.',
       ctaPrimary: 'Contact us now',
       ctaSecondary: 'View packages',

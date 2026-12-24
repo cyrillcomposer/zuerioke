@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useLanguage, useTranslations } from "../translations";
+import { SHOW_CHRISTMAS } from "../data/season";
 
 const getLinks = (t: ReturnType<typeof useTranslations>) => [
   { href: "/buchen", label: t.nav.buchen },
@@ -25,7 +26,9 @@ export default function Navigation() {
   const getEventLinks = () => {
     const basePath = language === 'de' ? '/angebot' : '/packages';
     return [
-      { href: language === 'de' ? '/weihnachtsfeier' : '/christmas-parties', label: t.nav.angebotDropdown.christmas },
+      ...(SHOW_CHRISTMAS
+        ? [{ href: language === 'de' ? '/weihnachtsfeier' : '/christmas-parties', label: t.nav.angebotDropdown.christmas }]
+        : []),
       { href: `${basePath}/${language === 'de' ? 'geburtstagsfeiern' : 'birthday-parties'}`, label: t.nav.angebotDropdown.birthdays },
       { href: `${basePath}/${language === 'de' ? 'firmenevents-teambuilding' : 'corporate-events-teambuilding'}`, label: t.nav.angebotDropdown.corporate },
       { href: `${basePath}/${language === 'de' ? 'hochzeiten-jubilaeen' : 'weddings-anniversaries'}`, label: t.nav.angebotDropdown.weddings },

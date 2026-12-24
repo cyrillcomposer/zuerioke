@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations, useLanguage } from "../translations";
+import { SHOW_CHRISTMAS } from "../data/season";
 
 /**
  * Christmas-season banner.
@@ -38,7 +39,7 @@ export default function SeasonBanner() {
     if (dismissed || !inSeason(new Date())) setVisible(false);
   }, []);
 
-  if (!visible) return null;
+  if (!SHOW_CHRISTMAS || !visible) return null;
 
   const href = language === "de" ? "/weihnachtsfeier" : "/christmas-parties";
 

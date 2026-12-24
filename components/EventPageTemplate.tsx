@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useTranslations, useLanguage } from '../translations';
 import Carousel from './Carousel';
 import PriceCards from './PriceCards';
+import { SHOW_CHRISTMAS } from '../data/season';
 
 interface EventPageTemplateProps {
   eventType: 'birthdays' | 'corporate' | 'weddings' | 'bachelor' | 'clubs';
@@ -211,7 +212,7 @@ export default function EventPageTemplate({ eventType }: EventPageTemplateProps)
         </motion.div>
 
         {/* Christmas cross-link (corporate page only) */}
-        {eventType === 'corporate' && (
+        {SHOW_CHRISTMAS && eventType === 'corporate' && (
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
